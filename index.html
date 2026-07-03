@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebOS Sandbox v3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>Welcome to WebOS</h2>
+            <input type="text" id="username-input" placeholder="Enter Username..." value="Guest">
+            <button onclick="loginUser()">Login</button>
+        </div>
+    </div>
+
+    <div id="desktop" class="hidden">
+        
+        <div class="desktop-actions">
+            <button onclick="createNewFolder()">📁 New Folder</button>
+        </div>
+
+        <div id="icon-container" class="grid-container">
+            <div class="shortcut" id="shortcut-notepad" draggable="true">
+                <div class="icon">📝</div>
+                <div class="icon-text">Notepad App</div>
+            </div>
+        </div>
+
+        <div id="notepad" class="window">
+            <div class="window-header" id="notepad-header">
+                <span class="window-title" id="notepad-title">📝 Notepad.exe</span>
+                <button class="close-btn" onclick="closeWindow('notepad')">×</button>
+            </div>
+            <div class="window-content">
+                <textarea id="notepad-textarea" placeholder="Type here..." oninput="handleTextareaInput()"></textarea>
+            </div>
+        </div>
+
+        <div id="explorer" class="window">
+            <div class="window-header" id="explorer-header">
+                <span class="window-title" id="explorer-title">📁 Folder Explorer</span>
+                <button class="close-btn" onclick="closeWindow('explorer')">×</button>
+            </div>
+            <div class="explorer-toolbar">
+                <button onclick="createNewFileInCurrentFolder()">📄 New Text File</button>
+            </div>
+            <div class="window-content">
+                <div id="explorer-content" class="grid-container"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="taskbar" class="hidden">
+        <div>
+            <button id="start-btn" onclick="toggleTheme()">🎨 Theme</button>
+            <span id="user-display" style="margin-left: 15px; font-weight: bold;"></span>
+        </div>
+        <button onclick="logoutUser()" style="background:#e74c3c; border:none; color:white; padding:5px 10px; border-radius:4px; cursor:pointer;">Logout</button>
+        <div id="clock">00:00:00 PM</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
